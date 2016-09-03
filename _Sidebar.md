@@ -4,8 +4,8 @@
         * [Numbers](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#numbers)
         * [CharSequences](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#charsequences)
         * [Enums](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#enums)
-        * Arrays
-        * Lists
-        * Maps
-        * Sets
-        * Collections
+        * [Arrays](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#arrays)
+        * [Lists](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#lists)
+        * [Maps](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#maps)
+        * [Sets](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#sets)
+        * [Collections](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#collections)
