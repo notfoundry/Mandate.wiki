@@ -113,13 +113,45 @@ Java Lists are also supported as parameter types, operating in a fashion syntact
     }
 ```
 
+The syntax for entering input intended for a List parameter is identical to the syntax for an array parameter.
+
 Similar to how arrays handle nested types, the generic type of the list parameter is resolved at runtime and a suitable argument handler is found. This also allows any number of nested generic type declarations within the parameter, supporting more complex parameter configurations.
 
 The **@Length** annotation is also applicable to lists in the same way as to arrays.
 
 # Maps
 
-TODO
+Key -> Value mappings are supported as command parameter types in the form of Maps, allowing for fairly complex bulk data operations. An example of this is:
+
+```java
+    @Syntax(root = {"properties", "props"})
+    @Executes(tree={"load"})
+    public ExitCode loadPropertyMapping(Map<String, String> properties) {
+        ...
+    }
+```
+
+When entering input intended for a Map parameter, input should be structured as
+> [firstKey -> firstValue, secondKey -> secondValue, thirdKey -> thirdValue, ...]
+
+The square brackets used above can be replaced with curly braces (**{** and **}**, respectively) if the user so chooses. Furthermore, the spaces between the "->" token and both the key and value are not required, and may be excluded if the user so chooses.
+
+Similar to List parameters, the **@Length** annotation can be used to define the minimum and maximum number of mappings in any given map.
+
+Maps can also be nested as key or value types of a Map command parameter, permitting further complexity in command parameter declaration:
+
+```java
+    @Syntax(root = {"statistics", "stats"})
+    @Executes(tree={"loadbulk"})
+    public ExitCode loadBulkStatisticsMapping(Map<String, Map<String, Integer> perObjectStatistics) {
+        ...
+    }
+```
+
+Similar to how nested arrays or lists structure their syntax, a correctly formatted call to this command might look like:
+> props loadbulk [codebase -> [lines -> 50000, tests -> 86], repository -> [branches -> 5, commits -> 1068]]
+
+Though this particular example is fairly contrived, it serves to demonstrate how type-specific syntaxes can be nested and still operate effectively.
 
 # Sets
 
