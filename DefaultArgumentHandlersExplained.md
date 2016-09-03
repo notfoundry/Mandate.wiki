@@ -155,6 +155,14 @@ Though this particular example is fairly contrived, it serves to demonstrate how
 
 # Sets
 
-TODO
+Sets are also supported as command parameter types. They are useful for situations in which having duplicate values in an argument sequence is undesirable, and it serves to reduce the complexity of the code of any commands using it when that behavior is intended. An example of this is:
 
-# Collections
+```java
+    @Syntax(root = {"update"})
+    @Executes(tree={"numbers", "nums"})
+    public ExitCode updateAndLogMinimumAndMaximum(String userId, Set<Integer> input) {
+        ...
+    }
+```
+
+The syntax for providing arguments matching set parameters is identical to that of both lists and arrays. The **@Length** annotation is applied in the same way, but its bounds are only checked after removing any duplicate entries in the set.
