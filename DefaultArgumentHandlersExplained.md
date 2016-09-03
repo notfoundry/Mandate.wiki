@@ -103,7 +103,19 @@ is perfectly legal, seeing as the argument handler will detect the component typ
 
 # Lists
 
-TODO
+Java Lists are also supported as parameter types, operating in a fashion syntactically similar to array parameters. Lists may be useful when you require a List for compatability with existing APIs, or simply easy access to the convenience methods available from a List. An example of this is:
+
+```java
+    @Executes
+    @Syntax(root = {"readfiles"})
+    public ExitCode readInputFromFiles(List<String> filePaths) {
+        ...
+    }
+```
+
+Similar to how arrays handle nested types, the generic type of the list parameter is resolved at runtime and a suitable argument handler is found. This also allows any number of nested generic type declarations within the parameter, supporting more complex parameter configurations.
+
+The **@Length** annotation is also applicable to lists in the same way as to arrays.
 
 # Maps
 
