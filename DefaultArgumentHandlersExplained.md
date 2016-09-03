@@ -54,7 +54,7 @@ An example of their uses might be:
 
 Though the example is admittedly contrived and forgoes the possibility of having a custom error message if the input string does not match the supplied regex, this command will ensure than only valid IPv4 addresses and valid ports can be provided as arguments. It might be more practical to use a custom argument handler supplying InetAddress instances for a practical implementation of this.
 
-# Enumerations
+# Enums
 
 Any Enumeration can be used as a parameter type in a command. This can be used to limit the number of possible values of an argument without having to resort to using an equality-bounded CharSequence argument. An example of its use might be:
 
