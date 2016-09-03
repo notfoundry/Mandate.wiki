@@ -8,4 +8,3 @@
         * [Lists](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#lists)
         * [Maps](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#maps)
         * [Sets](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#sets)
-        * [Collections](https://github.com/foundry27/Mandate/wiki/DefaultArgumentHandlersExplained#collections)
