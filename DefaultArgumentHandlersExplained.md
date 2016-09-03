@@ -12,7 +12,7 @@ All default Java implementations of the [Number](https://docs.oracle.com/javase/
     }
 ```
 
-The default number argument handler also supports imposing limits on the kinds of numbers that are valid for any given parameter through the use of the **@IntClamp** and **@RealClamp** annotations, applicable to integral and real number types respectively. Both annotations have two members, _min_ and _max_, that define the upper and lower bounds for any given number. By default, _min_ is the smallest supported number for the given parameter type and _max_ is the largest supported number for that type. An example for their use might be:
+The default number argument handler also supports imposing limits on the kinds of numbers that are valid for any given parameter through the use of the **@IntClamp** and **@RealClamp** annotations, applicable to integral and real number types respectively. Both annotations have two members, _min_ and _max_, that define the upper and lower bounds for any given number. By default, _min_ is the smallest supported number for the given parameter type and _max_ is the largest supported number for that type. An example of their uses might be:
 
 ```java
     @Syntax(root = {"account", "acc"})
@@ -36,11 +36,11 @@ All default Java implementations of the [CharSequence](https://docs.oracle.com/j
     }
 ```
 
-Similar to how limits on numbers can be imposed, the are certain restrictions that can be applied to CharSequence arguments during argument processing. This can be done by using the **@Equals** and **@Length** annotations, which serve to limit the kinds of strings that are supported.
+Similar to how limits on numbers can be imposed, there are certain restrictions that can be applied to CharSequence arguments during argument processing. This can be done by using the **@Equals** and **@Length** annotations, which serve to limit the kinds of strings that are supported.
 * **@Equals** serves as a string equality tester. The annotation has two members, _value_ and _regex_, that define what string patterns are valid for the annotation parameter and whether or not those patterns should be compiled to regular expressions prior to checking if any user arguments match it, respectively. By default, _regex_ is set to _false_.
 * **@Length** is a general-purpose annotation that, when applied to a CharSequence parameter, limits what the minimum and maximum string length for any arguments passed to it are. The annotation has two members, _min_ and _max_, that define the minimum and maximum number of characters that can exist in a given CharSequence. By default, _min_ is _0_ and _max_ is the maximum supported length of an array of characters.
 
-An example for their use might be:
+An example of their uses might be:
 
 ```java
     @Executes
@@ -52,13 +52,22 @@ An example for their use might be:
     }
 ```
 
-Though the example is admittedly contrived and forgoes the possibility of having a custom error message if the input string does not match the supplied regex, this command will ensure than only valid IPv4 addresses and valid ports can be provided as arguments. It might be more practical to use a custom argument handler supplying InetAddress for a practical implementation of this.
+Though the example is admittedly contrived and forgoes the possibility of having a custom error message if the input string does not match the supplied regex, this command will ensure than only valid IPv4 addresses and valid ports can be provided as arguments. It might be more practical to use a custom argument handler supplying InetAddress instances for a practical implementation of this.
 
 # Enumerations
 
-TODO
+Any Enumeration can be used as a parameter type in a command. This can be used to limit the number of possible values of an argument without having to resort to using an equality-bounded CharSequence argument. An example of its use might be:
 
-# N-dimensional Arrays
+```java
+    @Executes
+    @Syntax(root = {"matchdays"})
+    public void listMatchingDaysInMonth(Month month, DayOfWeek day) {
+        ...
+    }
+```
+In this example, the possible values of _month_ are limited to valid English month names, and the possible values of _day_ are limited to valid English day names. Both Enum#name and Enum#toString are considered as valid names to match against when parsing user input.
+
+# Arrays
 
 TODO
 
