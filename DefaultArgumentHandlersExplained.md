@@ -103,7 +103,7 @@ is perfectly legal, seeing as the argument handler will detect the component typ
 
 # Lists
 
-Java Lists are also supported as parameter types, operating in a fashion syntactically similar to array parameters. Lists may be useful when you require a List for compatability with existing APIs, or simply easy access to the convenience methods available from a List. An example of this is:
+Java Lists are also supported as parameter types, operating in a fashion syntactically similar to array parameters. Lists may be useful when you require a List for compatability with existing APIs, or if you just want easy access to the convenience methods available from a List. An example of this is:
 
 ```java
     @Executes
