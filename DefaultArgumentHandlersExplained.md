@@ -85,7 +85,7 @@ When entering input intended for an array parameter, input should be structured 
 
 The square brackets used above can be replaced with curly braces (**{** and **}**, respectively) if the user so chooses.
 
-During parsing, the array argument handler will check if the component type of the array has a matching argument handler registered to the CommandContext associated with the parsing attempt. If a suitable argument handler is found, then the individual elements of the input provided by the user are sent off to the new argument handler and all results are collected into the array instance that the command method receives.
+During parsing, the array argument handler will check if the component type of the array has a matching argument handler registered to the CommandContext associated with the parsing attempt. If a suitable argument handler is found, the individual elements of the input provided by the user are sent off to the new argument handler and all results are collected into the array instance that the command method receives.
 
 The **@Length** annotations is also applicable to arrays, and will set the minimum and maximum number of elements that can exist in the given array
 
